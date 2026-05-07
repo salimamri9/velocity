@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>LMS API Test</h1>
+    <div id="result"></div>
+    
+    <h2>Test Registration</h2>
+    <button onclick="testRegister()">Test Register</button>
+    <button onclick="testLogin()">Test Login</button>
+    
+    <script>
+    async function testRegister() {
+        const result = document.getElementById('result');
+        result.innerHTML = 'Testing registration...';
+        
+        try {
+            const response = await fetch('http://localhost:8000/api/auth/register/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    email: 'webtest' + Date.now() + '@example.com',
+                    username: 'webtest' + Date.now(),
+                    password: 'testpass123',
+                    password2: 'testpass123',
+                    first_name: 'Web',
+                    last_name: 'Test',
+                    role: 'student'
+                })
+            });
+            
+            const data = await response.json();
+            result.innerHTML = '<pre>Status: ' + response.status + '\n' + JSON.stringify(data, null, 2) + '</pre>';
+        } catch (error) {
+            result.innerHTML = '<pre style="color: red">Error: ' + error.message + '</pre>';
+        }
+    }
+    
+    async function testLogin() {
+        const result = document.getElementById('result');
+        result.innerHTML = 'Testing login...';
+        
+        try {
+            const response = await fetch('http://localhost:8000/api/auth/login/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    email: 'test@example.com',
+                    password: 'testpass123'
+                })
+            });
+            
+            const data = await response.json();
+            result.innerHTML = '<pre>Status: ' + response.status + '\n' + JSON.stringify(data, null, 2) + '</pre>';
+        } catch (error) {
+            result.innerHTML = '<pre style="color: red">Error: ' + error.message + '</pre>';
+        }
+    }
+    </script>
+</body>
+</html>
